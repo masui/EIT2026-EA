@@ -1,0 +1,971 @@
+\documentclass[twocolumn]{article}
+
+% ── Packages ──────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2cm, right=2cm, columnsep=0.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{parskip}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{abstract}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{caption}
+
+% ── Hyperref setup ────────────────────────────────
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+  pdfauthor={},
+  pdftitle={Effectiveness Architecture (EA): Temporal Stabilization of Responsibility under Legally Recognized Irreversibility},
+  pdfsubject={AI governance; institutional responsibility; temporal closure},
+}
+
+% ── Section heading style ─────────────────────────
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\itshape}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{5pt}{2pt}
+
+% ── Abstract style ────────────────────────────────
+\renewcommand{\abstractname}{\normalsize\bfseries Abstract}
+\setlength{\absleftindent}{0pt}
+\setlength{\absrightindent}{0pt}
+
+% ── List style ────────────────────────────────────
+\setlist[itemize]{leftmargin=1.2em, itemsep=1pt, topsep=3pt}
+
+% ── Footnote / display formula indentation ────────
+\newcommand{\formula}[1]{%
+  \begin{quote}\itshape #1\end{quote}}
+
+% ── Header / footer ───────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\itshape Effectiveness Architecture (EA)}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ── Note box (inline) ─────────────────────────────
+\newcommand{\theorynote}[1]{%
+  \begin{quote}\small\itshape [#1]\end{quote}}
+
+% ══════════════════════════════════════════════════
+\begin{document}
+% ══════════════════════════════════════════════════
+
+% ── Title (anonymous) ─────────────────────────────
+\twocolumn[{%
+  \begin{center}
+    {\LARGE\bfseries Effectiveness Architecture (EA):}\\[4pt]
+    {\large Temporal Stabilization of Responsibility under Legally Recognized Irreversibility}\\[10pt]
+    {\normalsize [Author]}\\[2pt]
+    {\small [Affiliation / Independent Scholar]}\\[10pt]
+  \end{center}
+
+  % ── Abstract ──────────────────────────────────
+  \begin{abstract}
+\noindent
+AI-mediated decision environments are characterized by continuous retraining, adaptive
+optimization, and real-time updating. While such architectures enhance epistemic performance,
+they also generate a structural governance challenge: under conditions of indefinite
+revisability, institutional responsibility may lose binding force over time even when agency
+and traceability remain intact. This paper identifies this phenomenon as \emph{responsibility
+diffusion}.
+
+Meaningful Human Control (MHC) secures epistemic-agential alignment through tracking and
+tracing conditions, but does not specify the temporal condition under which institutional
+responsibility must become stabilized once legally recognized irreversibility has occurred.
+To address this temporal asymmetry, the paper introduces Effectiveness Architecture (EA)
+as a complementary governance layer.
+
+EA formalizes irreversibility through an index $S = w_1\Delta V + w_2 D$,
+where $D$ is understood as a three-layer structural concept encompassing temporal persistence,
+material irreversibility, and normative finality. Re-editing pressure ($A$) is distinguished
+as an independent environmental trigger rather than a component of $S$. Staged stabilization
+conditions ($\lambda = 0$--$3$) activate upon threshold conditions. Fixation points $F$ are
+institutionally constituted when $\lambda \geq 2$ with dual confirmation. Subsequent fixation
+points $F'$ arise only upon materially new facts or legal reclassification; procedural defects
+trigger a separate invalidation procedure whose substantive requirements EA does not define.
+
+The contribution is not to regulate admissible system states, but to specify the temporal
+condition for institutional stabilization under legally recognized irreversibility. EA provides
+a minimal yet structurally precise mechanism for preventing responsibility diffusion in
+high-risk AI-mediated domains.
+
+\medskip
+\noindent\textbf{Keywords:} AI governance; institutional responsibility; irreversibility;
+temporal closure; fixation point; EU AI Act; end-of-life care; responsibility diffusion
+  \end{abstract}
+  \vspace{6pt}
+  \rule{\textwidth}{0.4pt}
+  \vspace{6pt}
+}]
+
+% ══════════════════════════════════════════════════
+\section{Introduction}
+% ══════════════════════════════════════════════════
+
+\subsection{The Governance of Flow}
+
+Artificial intelligence is increasingly embedded in institutional decision-making across
+healthcare, public administration, and risk assessment. Contemporary AI governance frameworks
+are structured around the principle of continuous supervision rather than discrete decision
+fixation. The EU AI Act provides a paradigmatic example: Articles~9, 14, and 72 collectively
+construct a governance architecture based on lifecycle risk management, human oversight, and
+post-market monitoring, proceeding on the assumption that AI systems remain subject to ongoing
+evaluation, correction, and adaptation.
+
+This regulatory model is oriented toward flow. Decisions are situated within dynamic processes
+rather than isolated acts; outputs may be revised, retrained, recalibrated, or withdrawn;
+institutional oversight is continuous and system behavior remains temporally open. This
+orientation reflects a well-founded premise: adaptive governance enhances safety by maintaining
+the capacity for correction. Yet certain institutional domains confront a structural limit to
+flow that continuous governance architectures do not themselves address.
+
+\subsection{The Problem of Irreversibility}
+
+In end-of-life medical care, the recognition of death or the lawful termination of
+life-sustaining treatment constitutes an irreversible outcome in both physical and legal terms.
+The biological state cannot be restored; the institutional and legal consequences cannot be
+undone. However, AI-mediated prognostic systems may continue to generate updated probability
+assessments even after such determinations are institutionally enacted. Predictive outputs
+remain temporally open while the outcome itself is temporally closed.
+
+This asymmetry generates a structural governance problem. If technological outputs remain
+revisable while institutional consequences are irreversible, the temporal moment at which
+responsibility becomes fixed is undefined. Without explicit closure conditions, attribution
+may remain theoretically open to reinterpretation indefinitely---not because the outcome is
+uncertain, but because the governance architecture does not specify when revisability must end.
+This is not a problem of substantive ethics. It is a problem of institutional temporality: a
+gap in the temporal structure of accountability that continuous governance frameworks were not
+designed to fill.
+
+\subsection{Distinguishing Normative Content from Temporal Structure}
+
+The theory advanced in this paper does not define what counts as death, treatment withdrawal,
+or legal irreversibility. Such determinations belong to sectoral law, case law, and
+institutional guidelines, and EA does not intervene in them. The question addressed is
+analytically distinct: once irreversibility has been institutionally recognized through these
+existing mechanisms, under what temporal conditions must responsibility be stabilized?
+
+Normative content---what outcome is justified---and temporal structure---when the attribution
+of that outcome must be fixed---are analytically separable. Existing governance frameworks
+address the former extensively. The present framework addresses the latter. It is not a theory
+of substantive moral justification, but a theory of responsibility stabilization in time.
+
+\subsection{Limits of Continuous Control Models}
+
+Meaningful Human Control (MHC) has become a central concept in AI governance discourse. By
+requiring that system outputs remain responsive to human reasons and that outcomes be
+attributable to identifiable agents through intelligible causal chains, MHC secures the
+ongoing conditions for legitimate human oversight. These conditions are necessary and remain
+indispensable. However, MHC does not explicitly specify the temporal condition under which
+attribution becomes institutionally severed from further revision. Continuous oversight ensures
+ongoing control; it does not define the moment at which the reversibility of attribution must
+end.
+
+The present theory supplements rather than replaces MHC by introducing a conditional
+stabilization layer that activates only upon the institutional recognition of
+irreversibility---the moment that MHC's continuous control model does not itself address.
+
+\subsection{A Formal Approach to Institutional Stabilization}
+
+To provide a structurally precise account rather than a purely rhetorical claim, this paper
+introduces a formal representation of irreversibility conditions through an irreversibility
+index $S$:
+\formula{$S = w_1\Delta V + w_2 D$}
+where $\Delta V$ represents the magnitude of institutionally recognized irreversible value
+shift under sectoral law, and $D$ represents the structural durability of the consequential
+state. Re-editing pressure $A$---capturing the degree of institutional instability and
+susceptibility to retrospective reinterpretation---is treated not as a component of $S$ but
+as an independent environmental trigger, for reasons developed in Section~3.
+
+Building on this index, a four-stage closure intensity model ($\lambda = 0$--$3$) specifies
+the conditions under which institutional responsibility transitions from revisable attribution
+toward temporal fixation. $\lambda = 2$ is activated either by threshold irreversibility
+($S \geq \tau_2$) or by critical re-editing pressure ($A \geq A_2$), subject to dual
+institutional confirmation. $\lambda = 3$ is triggered exclusively by legally recognized
+irreversibility ($\Delta V = V_2$), constituting an absorptive state from which attribution
+cannot be reopened. These parameters do not convert normative judgment into mathematics; they
+provide an operational language for institutional design.
+
+\subsection{Scope and Contribution}
+
+The contribution of this paper is threefold. Conceptually, it identifies a structural
+asymmetry between continuous updating and irreversible institutional outcomes that existing
+frameworks do not address. Theoretically, it distinguishes normative determination from
+temporal stabilization, establishing the latter as an independent analytical domain.
+Operationally, it provides a minimal formal model for conditional closure in high-risk
+AI-mediated environments.
+
+The framework is illustrated through end-of-life medical contexts because these provide a
+paradigmatic case of legally recognized irreversibility under ongoing AI-mediated assessment.
+The theory is extendable to other high-risk institutional domains in which irreversible
+consequences intersect with continuously updateable systems.
+
+% ══════════════════════════════════════════════════
+\section{Institutional Re-editability under Continuous Governance}
+% ══════════════════════════════════════════════════
+
+The EU AI Act establishes a comprehensive framework for continuous compliance across the
+lifecycle of high-risk AI systems. Article~9 mandates iterative risk management as an ongoing
+process; Article~13 requires pre-disclosure of intended system changes; Annex~IV Section~6
+prescribes living technical documentation that evolves with the system. Taken together, these
+provisions embed continuous updateability as a structural premise of the regulatory model.
+
+This design is internally consistent with the adaptive governance philosophy underlying the
+Act. However, it generates a temporal condition that becomes problematic when institutional
+decisions culminate in legally irreversible outcomes. Responsibility attribution, though
+formally constituted at a given decision point, remains susceptible to retrospective
+reinterpretation through the ongoing update process. This paper terms this condition
+\emph{institutional re-editability of responsibility}.
+
+Institutional re-editability is distinct from mere epistemic uncertainty about past events.
+It is a structural feature of governance architectures designed for flow: because the system,
+its documentation, and its evaluation framework remain open to revision, the meaning of any
+given decision---including the attribution of responsibility for its consequences---is never
+definitively fixed. Where outcomes are reversible, this openness is a virtue. Where outcomes
+are legally irreversible, it becomes a governance failure mode. Responsibility diffusion arises
+not from malfunction or absence of control, but from the indefinite extension of interpretive
+flexibility beyond the boundary at which reversibility ends.
+
+% ══════════════════════════════════════════════════
+\section{The Irreversibility Index ($S$)}
+% ══════════════════════════════════════════════════
+
+The irreversibility index $S$ provides a normative category structure for evaluating the
+degree to which a consequential state warrants institutional closure. It is not an empirical
+measurement score, and it does not determine by itself whether closure is required; that
+determination depends on threshold conditions developed in Section~4. The index is defined as:
+\formula{$S = w_1\Delta V + w_2 D$}
+where $\Delta V$ and $D$ are normative category variables, and $w_1$, $w_2$ are
+domain-specific weighting parameters.
+
+\subsection{$\Delta V$: Value Discontinuity}
+
+$\Delta V$ represents the magnitude of institutionally recognized irreversible value
+transformation, organized as a three-level ordinal category:
+
+\begin{itemize}
+  \item $V_0$: reversible change---consequences that can be corrected or administratively reversed without residual legal effect.
+  \item $V_1$: significant but conditionally reversible change.
+  \item $V_2$: legally recognized irreversible transformation---consequences that sectoral law categorizes as permanently and institutionally non-restorable, of which the end-of-life determination is the paradigmatic instance.
+\end{itemize}
+
+EA does not create or define $V_2$ categories. The classification of a consequence as legally
+irreversible belongs entirely to sectoral law, case law, and institutional guidelines.
+
+\subsection{$D$: Structural Durability of Consequences}
+
+$D$ represents the structural intensity of persistence of a consequential state across time.
+Unlike $\Delta V$, which concerns the normative quality of what is at stake, $D$ concerns the
+degree to which the consequential state resists modification or restoration. $D$ encompasses
+three analytically distinct dimensions:
+
+\begin{itemize}
+  \item $D_1$ \emph{(Temporal Persistence)}: the consequence continues over a defined period. Persistence at this level does not exclude reversibility.
+  \item $D_2$ \emph{(Material Irreversibility)}: the physical or biological state is unrestorable. Biological death and irreversible physical destruction are paradigmatic instances.
+  \item $D_3$ \emph{(Normative Finality)}: the legal effect is non-cancellable. A final judgment or irreversible change of legal status constitutes normative finality, in which the institutional timeline closes regardless of physical state.
+\end{itemize}
+
+These dimensions are analytically separable, though they frequently co-occur. A consequence
+may exhibit high $D_3$ without $D_2$, as when a legal determination is final but the
+underlying physical state remains amenable to change. The internal decomposition
+$D = f(T, M, N)$---temporal persistence, material irreversibility, normative finality---is
+maintained as an analytical record; the function form is not stipulated in the main text.
+
+The relationship between $D$ and $\Delta V$ is one of complementarity. $\Delta V$ captures
+what kind of value is at stake; $D$ captures how fixed the consequential state is across
+time. Where $\Delta V$ reaches $V_2$, the evaluation structure becomes lexicographic and $D$
+loses its determinative role. Where $\Delta V$ is below $V_2$, $D$ may carry proportionally
+greater weight.
+
+\subsection{Weighting Principles}
+
+The parameters $w_1$ and $w_2$ are normatively allocated according to the legally protected
+value hierarchy within the relevant institutional domain. When a legally recognized irreversible
+category exists---where $\Delta V$ may reach $V_2$---the weighting principle requires
+$w_1 \gg w_2$. In domains where no such category exists, $w_1$ and $w_2$ may be more evenly
+balanced. Numerical specification belongs to the implementation stage.
+
+The objection that numerical weights are arbitrary conflates two distinct institutional acts:
+the \emph{normative decision} to assign priority between value dimensions, and the
+\emph{technical expression} of that priority in a deployable parameter. The former is the
+province of sectoral law and institutional design; the latter is an engineering act that makes
+an already-made normative decision operational. A legislature that enacts a value hierarchy
+does not become arbitrary when that hierarchy is encoded in a configuration file. Numerical
+values in EA are not self-authorizing; they are downstream expressions of normative
+commitments already constituted through legitimate institutional processes. The question of
+their legitimacy is therefore not ``why this number?'' but ``was the normative commitment
+that this number expresses constituted through the appropriate institutional procedure?''
+
+\theorynote{Numerical values are not norms expressed as formulas. They are the technical language of institutional implementation.}
+
+\subsection{$\tau_2$: The External Normative Threshold}
+
+$\tau_2$, against which $S$ is evaluated for activating $\lambda = 2$, is not a variable
+internal to the $S$ formula. It is an externally given normative threshold constituted in
+advance. Because $\tau_2$ is external to $S$, it cannot be adjusted post-hoc; because it
+must be constituted in advance, it cannot be set by individual judgment at the moment of
+application. The institutional setting of $\tau_2$ operates at three levels:
+
+\begin{itemize}
+  \item \emph{Legislative level}: sectoral law defines irreversible categories and applicable value hierarchies.
+  \item \emph{Regulatory level}: professional standards specify operational criteria for irreversibility assessment.
+  \item \emph{Organizational level}: institutions set $\tau_2$ in advance within their operational context, in conformity with the two higher levels.
+\end{itemize}
+
+EA specifies this structure of setting responsibility; it does not specify the content of
+$\tau_2$ within any given domain.
+
+\theorynote{$\tau_2$ is not a component of $S$. It is an externally given institutional threshold whose content belongs to sectoral law, professional guidelines, and organizational rules.}
+
+\subsection{The Theoretical Separation of $\Delta V$ and $A$}
+
+A central design decision of this framework is the exclusion of re-editing pressure $A$ from
+$S$. $\Delta V$ captures a value-based normative determination: whether a legally protected
+good has been irreversibly transformed. $A$, by contrast, captures a structural risk
+condition: the degree to which the institutional environment renders attribution susceptible
+to retrospective reinterpretation, irrespective of the normative character of the outcome.
+
+Were $A$ incorporated into $S$, institutional instability would be mathematically converted
+into a contributor to the irreversibility evaluation. Instability does not constitute
+irreversibility. $A$ therefore functions as an independent trigger for $\lambda = 2$ only,
+and does not activate $\lambda = 3$.
+
+\begin{table}[h]
+\centering
+\caption{Domain-specific weight distribution (illustrative)}
+\small
+\begin{tabular}{lcc}
+\toprule
+Domain & $w_1$ ($\Delta V$) & $w_2$ ($D$) \\
+\midrule
+End-of-life care       & 0.70 & 0.30 \\
+Criminal risk assessment & 0.55 & 0.45 \\
+\bottomrule
+\end{tabular}
+\label{tab:weights}
+\footnotesize\textit{Values are illustrative. Actual assignment is delegated to the relevant institutional domain.}
+\end{table}
+
+% ══════════════════════════════════════════════════
+\section{The Closure Intensity Model ($\lambda$)}
+% ══════════════════════════════════════════════════
+
+The closure intensity model specifies four institutional states that govern the temporal
+relationship between responsibility attribution and the update process:
+\formula{$\lambda \in \{0, 1, 2, 3\}$}
+
+\subsection{$\lambda = 0$ and $1$: Flow States}
+
+At $\lambda = 0$ and $\lambda = 1$, responsibility attribution remains theoretically
+revisable in accordance with the continuous governance framework of the EU AI Act. Output
+revision, model retraining, and recalibration are institutionally expected. No fixation
+requirements arise. Flow is the default institutional condition and requires no special
+justification.
+
+\subsection{$\lambda = 2$: Institutional Pre-Fixation}
+
+$\lambda = 2$ marks the first stage at which temporal stabilization is institutionally
+activated. It does not constitute absorptive closure; attribution at $\lambda = 2$ retains
+provisional character. Rather, $\lambda = 2$ establishes a defined reference point: the
+decision point is identified and bounded, the grounds for the decision are frozen against
+subsequent administrative revision, and the institutional record is placed in a state of
+audit readiness.
+
+The activation condition for $\lambda = 2$ is disjunctive:
+\formula{$(S \geq \tau_2 \;\vee\; A \geq A_2) \;\wedge\; \text{dual confirmation} \;\Rightarrow\; \lambda = 2$}
+
+The disjunctive structure is theoretically significant. $S \geq \tau_2$ activates $\lambda = 2$
+on structural-irreversibility grounds. $A \geq A_2$ activates $\lambda = 2$ on
+institutional-instability grounds, bypassing the $S$ evaluation entirely. These are parallel
+and independent activation pathways, a direct consequence of the separation established in
+Section~3.5.
+
+\subsection{$\lambda = 3$: Absorptive Closure}
+
+$\lambda = 3$ constitutes absorptive closure: responsibility fixed at fixation point $F$ is
+severed from all subsequent update processes. $\lambda = 3$ is activated exclusively by
+legally recognized irreversibility:
+\formula{$\Delta V = V_2 \;\wedge\; \text{dual confirmation} \;\Rightarrow\; \lambda = 3$}
+
+The formal properties of absorptive closure are:
+\formula{$R(F) \notin U(t > F)$}
+\formula{$\lambda = 3 \;\Rightarrow\; \forall\, t' > t,\; \lambda(t') = 3$}
+
+The first condition specifies that the responsibility fixed at $F$ cannot be reopened through
+the ordinary governance process. The second specifies that $\lambda = 3$ is a terminal state.
+$\lambda = 3$ is not activated by $A$. Institutional instability does not constitute legal
+irreversibility.
+
+\subsection{Three-Layer Structure}
+
+\begin{itemize}
+  \item $\lambda = 0/1$ (Flow layer): standard continuous governance; no fixation requirements.
+  \item $\lambda = 2$ (Pre-fixation layer): activated by $S \geq \tau_2$ or $A \geq A_2$; provisional fixation; absorptive closure does not arise.
+  \item $\lambda = 3$ (Absorptive layer): activated by $\Delta V = V_2$ only; attribution severed from update process.
+\end{itemize}
+
+% ══════════════════════════════════════════════════
+\section{The Temporal Structure of Fixation Points: $F$, $F'$, and Invalidation}
+% ══════════════════════════════════════════════════
+
+\subsection{The Institutional Constitution of $F$}
+
+A fixation point $F$ is institutionally constituted at the moment $\lambda \geq 2$ is
+activated and dual confirmation is satisfied:
+\formula{$F = t \;|\; (\lambda \geq 2) \wedge \text{dual confirmation}$}
+
+$F$ is not merely a record of a decision. It is the institutional event at which the
+following elements are fixed and rendered resistant to subsequent administrative revision:
+the reason set applied; the version of the AI output utilized; the data state referenced;
+and the organizational locus of responsibility attribution. Under $\lambda = 3$:
+\formula{$R(F) \notin U(t > F)$}
+
+\subsection{The Generation of Subsequent Fixation Points $F'$}
+
+$F'$ is not a revision of $F$; it is a temporally distinct new institutional decision event
+with no retroactive effect on the attribution fixed at $F$:
+\formula{$F' \neq \text{Revision}(F) \qquad F' = \text{New Decision Point}$}
+
+$F'$ may arise only upon materially new facts or legal reclassification. Materially new facts
+include new medical evidence unavailable at the time of $F$, a substantial change in the
+patient's clinical state, or the emergence of a decision requirement institutionally distinct
+from the one addressed at $F$. Legal reclassification encompasses legislative amendment of
+the applicable irreversibility category or modification of the value hierarchy.
+
+The following do not constitute conditions for $F'$: AI model updates; organizational policy
+changes; retrospective evaluative pressure. These are features of the continuous governance
+flow from which $F$ was precisely designed to sever attribution.
+
+\theorynote{$F'$ is temporally posterior to $F$. No re-editing of $R(F)$ occurs in the interval between $F$ and $F'$.}
+
+\subsection{The Invalidation Procedure}
+
+Procedural defects or legal misapplication in the original fixation event do not generate
+$F'$. They trigger an invalidation procedure through which $F$ itself may be declared void
+by the applicable institutional or judicial authority. The substantive requirements of this
+procedure belong to the applicable sectoral law. EA does not define them. This distinction
+yields a three-element taxonomy:
+
+\begin{itemize}
+  \item \emph{Fixation} ($F$): constituted by $\lambda \geq 2$ and dual confirmation.
+  \item \emph{New fixation} ($F'$): constituted by materially new facts or legal reclassification; no retroactive effect on $R(F)$.
+  \item \emph{Invalidation}: triggered by procedural defect or legal misapplication; processed through a separate institutional layer; may result in $F$ being declared void.
+\end{itemize}
+
+A structural risk must be acknowledged: that the invalidation mechanism could be
+instrumentalized as a de facto re-editing route, circumventing the absorptive function of
+$\lambda = 3$ through the repeated claim of procedural defect. EA addresses this risk through
+a design asymmetry. Invalidation does not return the institution to a lower $\lambda$ state
+with respect to the same decision event; it declares $F$ void \emph{ab initio}, requiring the
+entire fixation procedure to be re-initiated under full institutional scrutiny. This is
+structurally more demanding than generating $F'$, and more demanding than retrospective
+reinterpretation under continuous governance. The asymmetry is deliberate: the cost of
+invalidation must exceed the cost of compliance with the original dual confirmation
+requirement, or the requirement loses its deterrent force.
+
+\theorynote{EA is a theory of temporal fixation, not of cancellation or invalidation. The determination of invalidity is a matter for sectoral law.}
+
+\subsection{Conceptual Diagram of Temporal Events}
+
+\begin{itemize}
+  \item $t_0$: decision $\to$ $\lambda = 3$ $\to$ $F$ (absorptive fixation established)
+  \item $t_1$: new facts emerge $\to$ reassessment $\to$ $\lambda = 2$ or $3$ $\to$ $F'$ (new fixation)
+  \item $t^*$: procedural defect identified $\to$ invalidation procedure $\to$ $F$ declared void
+\end{itemize}
+
+No re-editing of $R(F)$ occurs between $t_0$ and $t_1$ or $t^*$.
+
+% ══════════════════════════════════════════════════
+\section{Institutional Stabilization Mechanisms}
+% ══════════════════════════════════════════════════
+
+\subsection{The Dual Confirmation Requirement}
+
+The dual confirmation requirement is not an epistemic redundancy mechanism designed to
+improve clinical accuracy. It functions as a structural anti-scapegoating safeguard: where
+serious and irreversible consequences occur, institutional responsibility tends to concentrate
+on a single identifiable individual, creating structural preconditions for scapegoating. The
+requirement counters this tendency by constituting the fixation event as an organizational
+act, distributing the institutional locus of responsibility across a minimum of two
+independent confirmers.
+
+\theorynote{The dual confirmation requirement functions not as epistemic redundancy but as an institutional anti-scapegoating safeguard, converting individual attribution into organizational attribution.}
+
+\subsection{Interpretive Discretion in Continuously Updating Environments}
+
+EA does not claim to eliminate interpretive discretion in the determination of irreversibility.
+What EA addresses is a different phenomenon: the structural condition in which, even after a
+determination has been made and attribution has been formally constituted, the absence of
+explicit closure conditions leaves the meaning of that determination susceptible to
+retrospective reinterpretation through the update process.
+
+\subsection{The Determining Authority for Irreversible Categories}
+
+Three levels of determination precede EA's activation:
+\begin{itemize}
+  \item \emph{Legal determination}: sectoral law defines which categories of consequence qualify as legally irreversible.
+  \item \emph{Institutional determination}: authorized actors assess whether the specific case meets the legally defined irreversible category.
+  \item \emph{Temporal closure}: EA formalizes the temporal condition under which responsibility must be stabilized.
+\end{itemize}
+
+The definition of irreversibility and the activation of closure are distinct operations that
+must not be conflated. EA activates only at the third level.
+
+\subsection{Normative Content and Institutional Temporality}
+
+EA does not determine whether a given decision was correct, justified, or proportionate.
+What EA formalizes is exclusively the temporal condition: once the applicable normative
+framework has recognized irreversibility, at what point must the attribution of responsibility
+be stabilized against further revision?
+
+\subsection{Proportionality and the Minimum Institutional Unit}
+
+The dual confirmation requirement specifies a minimum, not a fixed number. In small-scale or
+remote settings, secure remote confirmation satisfies the independence requirement. Where
+sole-physician judgment is temporarily unavoidable, prompt second confirmation, auditable
+record preservation, and organizational reporting are required. Sole judgment does not
+constitute a permanent closure condition.
+
+% ══════════════════════════════════════════════════
+\section{Implementation Conditions}
+% ══════════════════════════════════════════════════
+
+\subsection{EA Is Not an Automation Model}
+
+The disjunctive activation condition $(S \geq \tau_2 \vee A \geq A_2) \wedge \text{dual confirmation}$
+defines an institutional obligation to initiate the fixation process; it does not specify
+an automated algorithmic trigger. The evaluation of threshold conditions, the judgment that
+dual confirmation is required, and the act of constituting a fixation point are all human
+institutional acts. EA does not delegate closure to AI systems.
+
+\subsection{Record Requirements for the Constitution of $F$}
+
+The institutional constitution of $F$ requires documentary instantiation. Without an
+auditable record, $F$ cannot support subsequent accountability evaluation. Minimum record
+requirements at $\lambda \geq 2$ activation are: the AI model version utilized; input data;
+output content; the reason set applied; the names and institutional positions of both
+confirming parties; and the precise time of fixation. These requirements are the conditions
+under which the temporal fixation function of $F$ can be verified, audited, and subjected
+to invalidation review.
+
+\subsection{Institutional Identification of $A$}
+
+Because $A$ is a structural characterization of the institutional environment rather than a
+numerical score, its identification requires institutional judgment against established
+criteria. Indicators of $A \geq A_2$ include: sustained divergence between AI output and
+institutional policy; elevated litigation risk; concentrated public scrutiny; and rapid model
+update frequency. These are structural indicators of re-editability risk, not value judgments.
+The distinction between $A$-based and $\Delta V$-based activation must be maintained in
+institutional practice.
+
+\subsection{Audit Connectivity}
+
+EA provides a defined temporal axis for audit verification. Auditors can verify: whether
+$\lambda$ activation conditions were satisfied; whether dual confirmation was properly
+constituted; whether $F$ and $F'$ are correctly distinguished; and whether any invalidation
+claim was processed through the appropriate institutional layer.
+
+\subsection{Proportionality Across Institutional Scales}
+
+In small-scale or remote settings, secure remote confirmation satisfies the independence
+requirement provided the conditions for genuine independence are met. Where sole-physician
+judgment is temporarily unavoidable, prompt second confirmation, auditable record preservation,
+and organizational reporting are required. Sole judgment does not constitute a permanent
+closure condition; its institutionalization would dissolve the anti-scapegoating function
+by reducing organizational attribution to individual attribution.
+
+\subsection{A Three-Stage Implementation Pathway}
+
+EA's formal structure maps onto a tractable implementation pathway for high-risk AI systems:
+
+\begin{itemize}
+  \item \emph{Stage~1 --- Audit trace standardization ($\lambda = 2$)}: AI inference logs
+  must record, in tamper-evident form, the model weights active at the time of decision,
+  all referenced data, and a hash of the decision logic. This constitutes the minimum
+  technical substrate for the fixation record required under Section~7.2.
+
+  \item \emph{Stage~2 --- Dual confirmation as a gated interface function}: System interfaces
+  for high-risk decisions should implement a gatekeeper function: no irreversible action
+  (e.g., a treatment cessation instruction) may proceed without explicit sequential
+  confirmation from two institutionally independent authorized users. This converts the dual
+  confirmation requirement from a procedural obligation into a technical constraint embedded
+  in the system architecture.
+
+  \item \emph{Stage~3 --- Sector-specific $\tau$ configuration}: Each domain (medical,
+  judicial, military) should develop a configuration profile specifying what counts as
+  irreversible ($\Delta V = V_2$) within that domain, expressed as a structured parameter
+  set in conformity with the three-level setting structure of Section~3.4. This transforms
+  EA from a theoretical framework into a deployable governance specification.
+\end{itemize}
+
+% ══════════════════════════════════════════════════
+\section{Theoretical Implications: Responsibility as Temporal Structure}
+% ══════════════════════════════════════════════════
+
+\subsection{A Temporal Dimension of Responsibility}
+
+Responsibility has conventionally been analyzed as a relational concept, specifying who bears
+responsibility, for what, and to what degree. In AI-mediated environments, a further dimension
+becomes salient: when does responsibility become fixed such that it is no longer susceptible
+to administrative revision? A formally constituted attribution may remain structurally
+re-editable indefinitely if the governance architecture does not specify otherwise. EA
+addresses this gap by reconceptualizing responsibility as having not only relational but also
+temporal structure.
+
+\subsection{The Three-Stage Temporal Model}
+
+Within EA, responsibility passes through three institutionally distinct temporal stages:
+
+\begin{itemize}
+  \item \emph{Revisable attribution} ($\lambda = 0/1$): attribution is formally constituted but remains theoretically open to retrospective reinterpretation.
+  \item \emph{Provisionally fixed attribution} ($\lambda = 2$): a reference point has been institutionally established, but the attribution retains provisional character.
+  \item \emph{Absorptively fixed attribution} ($\lambda = 3$): the attribution is severed from the update process and cannot be reopened through administrative means.
+\end{itemize}
+
+These stages are not gradations of epistemic certainty; they are institutional states that
+determine the temporal relationship between attribution and the governance process.
+
+\subsection{The Flow--Fixation--Absorption Architecture}
+
+The three temporal stages correspond to three distinct governance layers: the flow layer of
+adaptive continuous governance ($\lambda = 0/1$), the fixation layer of provisional
+stabilization ($\lambda = 2$), and the absorption layer of irreversible closure ($\lambda = 3$).
+These layers do not conflict; they are activated at different temporal phases. The architecture
+avoids both infinite revisionism and absolute rigidity.
+
+\subsection{Closure Capacity as a Condition of Institutional Legitimacy}
+
+Institutional legitimacy under conditions of AI-mediated governance depends not only on the
+capacity for revision but also on the capacity for closure. An institution that can only revise
+but never conclude renders responsibility permanently provisional. EA formalizes this closure
+capacity that continuous governance architectures do not themselves provide.
+
+\subsection{Theoretical Limits}
+
+EA presupposes that the relevant irreversible categories are legally well-defined. It
+presupposes that institutional identification of $A$-level re-editability risk is possible
+through structured institutional judgment. It does not address substantive ethical
+justification. These are intentional limitations. The analytical strength of EA resides in
+the precision of its scope, not in its generality.
+
+% ══════════════════════════════════════════════════
+\section{Related Work}
+% ══════════════════════════════════════════════════
+
+Contemporary discussions of AI accountability have developed along multiple trajectories,
+including meaningful human control, algorithmic traceability, risk-based governance, and
+formal responsibility modeling. EA's distinctive contribution lies in formalizing the temporal
+stabilization conditions for responsibility attribution upon the institutional recognition of
+legally defined irreversibility---a dimension that each of the related frameworks addresses
+incompletely or not at all.
+
+\subsection{Institutional Accountability and Responsibility Reconstructability}
+
+\citet{bovens1998} provided an influential analysis of accountability as an institutional
+relational structure encompassing explanation, evaluation, and consequential sanction.
+\citet{nissenbaum1996} identified the many-hands problem: in complex socio-technical systems,
+the causal contributions of numerous agents resist coherent aggregation into a single
+attributable responsibility.
+
+Both frameworks demonstrate that responsibility is institutionally constructed rather than
+naturally given. However, neither addresses the temporal dimension salient in continuously
+updateable AI environments: attribution formally constituted at a given decision point remains
+structurally re-editable through the ongoing governance process. EA addresses this gap through
+the closure intensity model and $\lambda = 3$.
+
+\subsection{Reachability-Based Formal Responsibility Models}
+
+Formal responsibility models based on reachability analysis conceptualize responsibility in
+terms of admissible and inadmissible global states within a system. \citet{basir2025} and
+\citet{basir2026} developed the Social Responsibility Stack (SRS) as an architecture treating
+AI social responsibility as a reachability property at the execution-semantics level, using
+Petri-net formalization to prevent entry into inadmissible configurations.
+
+EA and SRS address complementary layers. SRS constrains what system states are reachable; EA
+stabilizes what the institution has decided. Reachability-based models do not address the
+temporal condition under which responsibility must be stabilized once legal irreversibility is
+institutionally recognized. EA introduces a conditional stabilization layer that activates at
+the institutional recognition of irreversible consequences, not at the point of system
+malfunction.
+
+\subsection{End-of-Life Care and Legal Irreversibility}
+
+\subsubsection{European Legal Framework}
+
+The Council of Europe \citeyearpar{coe2014} guide on end-of-life decision-making emphasizes
+procedural propriety as the central criterion of legitimate practice. The ECtHR in
+\textit{Lambert and Others v.\ France} \citeyearpar{ecthr2015} confirmed this orientation,
+holding that withdrawal of life-sustaining treatment does not violate Article~2 of the ECHR
+where domestic law provides adequate procedural safeguards.
+
+\subsubsection{Japan: Guideline-Based Institutional Response}
+
+Japan has not enacted comprehensive end-of-life legislation. The Ministry of Health, Labour
+and Welfare Guideline \citeyearpar{mhlw2018} centers on patient wishes, team consensus, and
+documentation. In guideline-based jurisdictions, continuously updating AI prognostic systems
+structurally amplify the risk of post-hoc reinterpretation: because the guideline-based
+framework does not specify a legislative closure point, the ongoing AI output provides a
+persistent resource for retrospective re-evaluation of decisions already made.
+
+\subsubsection{EA's Relationship to Both Frameworks}
+
+EA does not advocate for a specific jurisdiction's approach to end-of-life law. It abstracts
+the conditions for responsibility stabilization that apply upon the institutional recognition
+of irreversible categories, applicable to both EU-type legal frameworks and Japan-type
+guideline frameworks.
+
+\subsection{Meaningful Human Control: A Differentiated Contribution}
+
+\citet{santoni2018} specify two structural conditions for legitimate AI governance: that
+system outputs remain responsive to relevant human reasons (the tracking condition), and that
+outcomes be attributable to identifiable agents (the tracing condition). These conditions
+secure the ongoing legitimacy of human oversight.
+
+MHC ensures that attribution can be constituted; EA specifies when attribution must be
+stabilized once legally recognized irreversibility has occurred. An attribution can be fully
+traceable while remaining indefinitely susceptible to administrative revision---the condition
+of institutional re-editability that EA addresses. EA supplements MHC by introducing a
+conditional fixation layer that activates at the institutional recognition of irreversibility.
+
+\theorynote{MHC secures attributability. EA stabilizes attribution temporally at the point of legally recognized irreversibility. Both address necessary but distinct conditions of institutional accountability.}
+
+% ══════════════════════════════════════════════════
+\section{Anticipated Objections and Structural Responses}
+% ══════════════════════════════════════════════════
+
+\subsection{Is Absorptive Closure Excessively Rigid?}
+
+Absorptive closure is not rigidity; it is structural consistency with respect to irreversible
+propositions. $\lambda = 3$ applies only when a legally recognized irreversible category is
+activated. The overwhelming majority of decisions in continuously governed AI environments
+will remain at $\lambda = 0/1$ indefinitely. To maintain the reversibility of attribution in
+the presence of legal irreversibility would be the inconsistency.
+
+\subsection{Is the Two-Physician Requirement Arbitrary?}
+
+Two constitutes a principled minimum: it is the minimum number that converts a sole-judgment
+event into a structurally organizational one. The requirement concerns the institutional
+distribution of responsibility attribution, not professional expertise assurance. Three or
+more is permissible; EA imposes no upper limit.
+
+\subsection{Is $\tau_2$ Insufficiently Specified?}
+
+EA specifies the three-level setting structure of Section~3.4 and the constraints any valid
+setting must satisfy: advance constitution, independence from individual discretion, and
+conformity with the applicable sectoral framework. Numerical content is delegated to
+domain-specific institutional authority. A theory that specified universal numerical
+thresholds would be overstepping its institutional mandate.
+
+\subsection{Is $A$ Susceptible to Institutional Abuse?}
+
+$A \geq A_2$ activates only $\lambda = 2$, never $\lambda = 3$. The worst case of
+$A$-manipulation is pre-fixation with audit readiness, not absorptive closure. $\lambda = 2$
+activation requires dual confirmation and generates an auditable record, constraining the
+scope for strategic use.
+
+\subsection{Is Existing Law Sufficient?}
+
+Existing law addresses the normative content of irreversible decisions. What existing
+continuous governance frameworks do not address is the temporal structure of responsibility
+in environments where AI systems continue to generate revisable outputs after irreversible
+institutional determinations have been made. EA fills this gap without displacing the existing
+legal framework.
+
+\subsection{Does Formalization Mechanize Normative Judgment?}
+
+$S$ is not a moral calculus. The formal structure expresses a priority ordering among
+normative categories whose content is supplied by sectoral law. The weighting parameters
+$w_1$ and $w_2$ are set through the same institutional processes that determine $\tau_2$.
+Formalization makes the priority structure explicit and auditable; it does not replace the
+judgment through which that structure is applied.
+
+\subsection{Does Absorptive Closure Permanently Fix Errors?}
+
+Where $\lambda = 3$ was activated through procedural defect or legal misapplication, the
+applicable authority may declare $F$ void through the invalidation procedure. EA does not
+define the substantive conditions for this declaration, which belong to sectoral law.
+Absorptive closure applies only to procedurally valid fixations.
+
+% ══════════════════════════════════════════════════
+\section{Boundary Case: End-of-Life Care}
+% ══════════════════════════════════════════════════
+
+End-of-life care provides a paradigmatic boundary case in which the structural asymmetry that
+motivates EA is most sharply visible. An AI-assisted prognostic system continuously updates
+survival probabilities based on incoming clinical data. Once a legally recognized
+determination---the certification of death or the lawful withdrawal of life-sustaining
+treatment---is institutionally enacted, the physical outcome becomes irreversible while the AI
+system continues to generate revised probabilistic outputs.
+
+The problem that EA addresses in this context is not whether the system entered an inadmissible
+state. It is whether institutional responsibility for the determination remains theoretically
+open to reinterpretation after irreversibility has been recognized. Without a temporal
+stabilization condition, attribution may remain indefinitely revisable---not because the
+outcome is uncertain, but because the governance architecture does not specify when the
+interpretive openness maintained by continuous AI updating must close.
+
+Under $\lambda = 3$ activation, AI outputs generated after $F$ function as materials for the
+potential generation of $F'$ upon the emergence of materially new facts or legal
+reclassification. They do not function as grounds for re-editing the attribution fixed at $F$.
+Temporary clinical improvement or fluctuating indicators may generate $F'$; they do not
+retroactively alter $R(F)$.
+
+If the fixation event was procedurally defective---if the dual confirmation requirement was
+not properly satisfied---this does not generate $F'$. It triggers the invalidation procedure
+under applicable medical law. EA does not adjudicate the substantive requirements of that
+procedure.
+
+This case also illustrates the cross-jurisdictional portability of EA. In EU-type legal
+frameworks, procedural safeguards are subject to judicial review; EA's record requirements
+and audit connectivity support this function without duplicating it. In Japan-type guideline
+frameworks, EA's $\lambda = 2$ pre-fixation layer establishes the reference point against
+which subsequent attribution is evaluated, supplementing the guideline-based framework with
+an explicit temporal stabilization condition.
+
+% ══════════════════════════════════════════════════
+\section{Conclusion}
+% ══════════════════════════════════════════════════
+
+AI-mediated governance increasingly operates under conditions of continuous updating, adaptive
+optimization, and ongoing supervision. Existing frameworks have developed robust mechanisms to
+secure traceability, oversight, and admissible operational configurations. These contributions
+remain indispensable.
+
+Yet the persistence of revisability generates a structural asymmetry when institutional
+decisions culminate in legally recognized irreversibility. At that point, the outcome itself
+is no longer revisable, while attribution may remain theoretically open. Responsibility
+diffusion arises not from malfunction or absence of control, but from the indefinite extension
+of interpretive flexibility beyond the boundary of irreversibility.
+
+The present framework addresses this temporal asymmetry. By formalizing irreversibility
+through the index $S$, distinguishing re-editing pressure as an independent trigger, and
+defining staged stabilization conditions ($\lambda = 0$--$3$), EA specifies when
+responsibility must become institutionally stabilized once legal irreversibility has been
+recognized. This stabilization is conditional and limited: it does not impose closure upon
+reversible processes, nor does it preclude institutional invalidation in cases of procedural
+defect or legal misapplication. Rather, it preserves institutional coherence at the boundary
+where reversibility ends.
+
+This contribution is distinct from reachability-based responsibility models, which regulate
+admissible state spaces, insofar as EA specifies the temporal condition under which
+responsibility must be stabilized under legally recognized irreversibility. It therefore
+complements continuous control architectures without displacing them.
+
+As AI systems become increasingly embedded in high-risk institutional domains, safeguarding
+responsibility requires not only preventing undesirable states, but also defining the moment
+at which institutional accountability must endure. By articulating the trajectory of the
+decision boundary and clarifying the conditions for temporal stabilization, EA provides a
+structurally precise response to this requirement.
+
+\medskip
+\begin{quote}\itshape
+Flow is the default. Fixation is conditional. Closure is confined to irreversibility.
+\end{quote}
+\begin{quote}\itshape
+Responsibility is not a static relation; under conditions of legally recognized
+irreversibility, it is a temporally structured institutional commitment.
+\end{quote}
+
+% ── Declarations ──────────────────────────────────
+\medskip
+\noindent\textbf{Funding.} The author received no funding.
+
+\noindent\textbf{Conflict of Interest.} The author declares no conflict of interest.
+
+\noindent\textbf{Data Availability.} No datasets were generated or analysed during the
+current study.
+
+\noindent\textbf{Generative AI and AI-assisted Technologies.} The author used Claude
+(Anthropic) as an AI-assisted tool during the preparation of this manuscript. AI assistance
+was used for structural development, language refinement, and editorial organization. The
+theoretical framework, all original claims, and the intellectual substance of the paper are
+entirely the author's own. The author takes full responsibility for the integrity of the work.
+
+
+% ── References (inline, no .bib required) ─────────
+\begin{thebibliography}{}
+
+\bibitem[Basir, 2025]{basir2025}
+Basir, O.~A. (2025).
+\newblock The social responsibility stack: A control-theoretic architecture for
+  governing socio-technical {AI} systems.
+\newblock arXiv:2512.16873.
+
+\bibitem[Basir, 2026]{basir2026}
+Basir, O.~A. (2026).
+\newblock {AI} social responsibility as reachability: Execution-level semantics
+  for the social responsibility stack.
+\newblock arXiv:2601.02585.
+
+\bibitem[Bovens, 1998]{bovens1998}
+Bovens, M. A.~P. (1998).
+\newblock {\em The Quest for Responsibility: Accountability and Citizenship in
+  Complex Organisations}.
+\newblock Cambridge University Press, Cambridge.
+
+\bibitem[{Council of Europe}, 2014]{coe2014}
+{Council of Europe} (2014).
+\newblock {\em Guide on the Decision-Making Process Regarding Medical Treatment
+  in End-of-Life Situations}.
+\newblock Council of Europe, Strasbourg.
+
+\bibitem[{European Court of Human Rights}, 2015]{ecthr2015}
+{European Court of Human Rights} (2015).
+\newblock Lambert and {Others} v.\ {France} {[GC]}.
+\newblock Application no.~46043/14. HUDOC.
+
+\bibitem[{European Union}, 2024]{euaiact2024}
+{European Union} (2024).
+\newblock Regulation ({EU}) 2024/1689 of the {European Parliament} and of the
+  {Council} of 13~{June}~2024 laying down harmonised rules on artificial
+  intelligence ({Artificial Intelligence Act}).
+\newblock {\em Official Journal of the European Union}.
+
+\bibitem[Floridi et~al., 2018]{floridi2018}
+Floridi, L., Cowls, J., Beltrametti, M., et~al. (2018).
+\newblock {AI4People}---{An} ethical framework for a good {AI} society:
+  Opportunities, risks, principles, and recommendations.
+\newblock {\em Minds and Machines}, 28:689--707.
+
+\bibitem[{Ministry of Health, Labour and Welfare, Japan}, 2018]{mhlw2018}
+{Ministry of Health, Labour and Welfare, Japan} (2018).
+\newblock Guideline on the decision-making process for medical and nursing care
+  at the last stage of life.
+\newblock Revised March 2018. MHLW.
+
+\bibitem[Nissenbaum, 1996]{nissenbaum1996}
+Nissenbaum, H. (1996).
+\newblock Accountability in a computerized society.
+\newblock {\em Science and Engineering Ethics}, 2(1):25--42.
+
+\bibitem[Santoni~de Sio and van~den Hoven, 2018]{santoni2018}
+Santoni~de Sio, F. and van~den Hoven, J. (2018).
+\newblock Meaningful human control over autonomous systems: A philosophical
+  account.
+\newblock {\em Frontiers in Robotics and AI}, 5:15.
+
+\bibitem[Smuha, 2025]{smuha2025}
+Smuha, N.~A. (2025).
+\newblock The {EU} Artificial Intelligence Act.
+\newblock {\em International Legal Materials}.
+
+\end{thebibliography}
+
+\end{document}
